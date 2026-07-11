@@ -54,3 +54,8 @@ app.include_router(order_router, prefix="/api/orders", tags=["Orders"])
 @app.get("/", tags=["Health"])
 async def health_check():
     return {"status": "MEDIBOT API is running"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
